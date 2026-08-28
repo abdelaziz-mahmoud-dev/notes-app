@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Notes App</title>
+  <link rel="icon" type="image/png" href="assets/notes-icon.png">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f5f7fb;
+    }
+
+    .register-container {
+      width: 100%;
+      max-width: 400px;
+      background: white;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .logo {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #222;
+      color: white;
+      border-radius: 50%;
+      font-size: 28px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 8px;
+      color: #222;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #777;
+      margin-bottom: 30px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 17px;
+      color: #777;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px 14px 13px 42px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    input:focus {
+      border-color: #333;
+    }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      background: #222;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #000;
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 22px;
+      color: #777;
+    }
+
+    .login-link a {
+      color: #222;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 25px;
+      right: 25px;
+      min-width: 280px;
+      padding: 15px 18px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transform: translateX(130%);
+      transition: transform 0.3s ease;
+      z-index: 9999;
+    }
+
+    .toast.show {
+      transform: translateX(0);
+    }
+
+    .toast-icon {
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #222;
+      color: white;
+      font-size: 15px;
+    }
+
+    .toast-content h3 {
+      font-size: 14px;
+      margin-bottom: 3px;
+      color: #222;
+    }
+
+    .toast-content p {
+      font-size: 13px;
+      color: #777;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <div class="register-container">
+
+```
+<div class="logo">👤</div>
+
+<h1>Create Account</h1>
+
+<p class="subtitle">Create your Notes App account</p>
+
+<form id="registerForm">
+
+  <div class="form-group">
+    <label for="name">Name</label>
+
+    <div class="input-wrapper">
+      <span class="input-icon">👤</span>
+      <input
+        type="text"
+        id="name"
+        placeholder="Enter your name"
+        required
+      >
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="email">Email</label>
+
+    <div class="input-wrapper">
+      <span class="input-icon">✉</span>
+      <input
+        type="email"
+        id="email"
+        placeholder="Enter your email"
+        required
+      >
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="password">Password</label>
+
+    <div class="input-wrapper">
+      <span class="input-icon">🔒</span>
+      <input
+        type="password"
+        id="password"
+        placeholder="Create a password"
+        required
+      >
+    </div>
+  </div>
+
+  <button type="submit">Register</button>
+
+</form>
+
+<p class="login-link">
+  Already have an account?
+  <a href="login.html">Login</a>
+</p>
+```
+
+  </div>
+
+  <div class="toast" id="toast">
+    <div class="toast-icon">✓</div>
+
+```
+<div class="toast-content">
+  <h3 id="toastTitle">Success</h3>
+  <p id="toastMessage">Registration successful!</p>
+</div>
+```
+
+  </div>
+
+  <script>
+    const registerForm = document.getElementById("registerForm");
+    const toast = document.getElementById("toast");
+    const toastTitle = document.getElementById("toastTitle");
+    const toastMessage = document.getElementById("toastMessage");
+
+    function showToast(title, message) {
+      toastTitle.textContent = title;
+      toastMessage.textContent = message;
+
+      toast.classList.add("show");
+
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3000);
+    }
+
+    registerForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      try {
+        const res = await fetch("/api/auth/register", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            password
+          })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          alert(data.message);
+          return;
+        }
+
+        showToast("Account created!", "Your account has been created successfully.");
+
+        setTimeout(() => {
+          window.location.href = "login.html";
+        }, 1500);
+
+      } catch (error) {
+        console.error(error);
+        alert("Something went wrong.");
+      }
+    });
+  </script>
+
+</body>
+</html>
